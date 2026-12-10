@@ -1,0 +1,3 @@
+python tvm_mechanism_study.py --kind gemm --target cuda --out ./study --verify
+
+python tvm_mechanism_study.py --kind conv2d --target cuda --out ./study --verify

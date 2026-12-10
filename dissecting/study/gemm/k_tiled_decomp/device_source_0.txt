@@ -1,0 +1,22 @@
+#include <cuda.h>
+
+#if (((__CUDACC_VER_MAJOR__ == 11) && (__CUDACC_VER_MINOR__ >= 4)) || \
+     (__CUDACC_VER_MAJOR__ > 11))
+#define TVM_ENABLE_L2_PREFETCH 1
+#else
+#define TVM_ENABLE_L2_PREFETCH 0
+#endif
+#include <cstdint>
+using uint = unsigned int;
+using uchar = unsigned char;
+using ushort = unsigned short;
+extern "C" __global__ void __launch_bounds__(64) main_kernel(float* __restrict__ A, float* __restrict__ B, float* __restrict__ C);
+extern "C" __global__ void __launch_bounds__(64) main_kernel(float* __restrict__ A, float* __restrict__ B, float* __restrict__ C) {
+  C[((((((int)blockIdx.y) * 1024) + (((int)threadIdx.y) * 128)) + (((int)blockIdx.x) * 8)) + ((int)threadIdx.x))] = 0x0p+0f/*0.000000e+00*/;
+  for (int k_0 = 0; k_0 < 16; ++k_0) {
+    for (int k_1 = 0; k_1 < 8; ++k_1) {
+      C[((((((int)blockIdx.y) * 1024) + (((int)threadIdx.y) * 128)) + (((int)blockIdx.x) * 8)) + ((int)threadIdx.x))] = (C[((((((int)blockIdx.y) * 1024) + (((int)threadIdx.y) * 128)) + (((int)blockIdx.x) * 8)) + ((int)threadIdx.x))] + (A[((((((int)blockIdx.y) * 1024) + (((int)threadIdx.y) * 128)) + (k_0 * 8)) + k_1)] * B[((((k_0 * 1024) + (k_1 * 128)) + (((int)blockIdx.x) * 8)) + ((int)threadIdx.x))]));
+    }
+  }
+}
+

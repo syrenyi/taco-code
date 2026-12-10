@@ -1,0 +1,442 @@
+{
+  "linear": [
+    {
+      "name": "FC_ResNet_Head",
+      "batch_size": 32,
+      "in_features": 2048,
+      "out_features": 1000,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "FC_BERT_UpProj",
+      "batch_size": 4096,
+      "in_features": 768,
+      "out_features": 3072,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "FC_BERT_DownProj",
+      "batch_size": 4096,
+      "in_features": 3072,
+      "out_features": 768,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_FC1",
+      "batch_size": 32,
+      "in_features": 9216,
+      "out_features": 4096,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_VGG_FC2",
+      "batch_size": 32,
+      "in_features": 4096,
+      "out_features": 4096,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "VGG_FC1_Large",
+      "batch_size": 32,
+      "in_features": 25088,
+      "out_features": 4096,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "ResNet18_34_FC",
+      "batch_size": 32,
+      "in_features": 512,
+      "out_features": 1000,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "GoogleNet_ShuffleNet_FC",
+      "batch_size": 32,
+      "in_features": 1024,
+      "out_features": 1000,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "MobileNetV2_FC",
+      "batch_size": 32,
+      "in_features": 1280,
+      "out_features": 1000,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "conv2d": [
+    {
+      "name": "Conv_3x3_64_56",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 56,
+      "width": 56,
+      "out_channels": 64,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "Conv_3x3_256_28",
+      "batch_size": 32,
+      "in_channels": 256,
+      "height": 28,
+      "width": 28,
+      "out_channels": 128,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "Conv_1x1_512_14_to_2048",
+      "batch_size": 32,
+      "in_channels": 512,
+      "height": 14,
+      "width": 14,
+      "out_channels": 2048,
+      "kernel_size": 1,
+      "stride": 1,
+      "padding": 0,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_Conv1",
+      "batch_size": 32,
+      "in_channels": 3,
+      "height": 224,
+      "width": 224,
+      "out_channels": 64,
+      "kernel_size": 11,
+      "stride": 4,
+      "padding": 2,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_Conv2",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 27,
+      "width": 27,
+      "out_channels": 192,
+      "kernel_size": 5,
+      "stride": 1,
+      "padding": 2,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "GoogleNet_ResNet_Conv1",
+      "batch_size": 32,
+      "in_channels": 3,
+      "height": 224,
+      "width": 224,
+      "out_channels": 64,
+      "kernel_size": 7,
+      "stride": 2,
+      "padding": 3,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+
+    {
+      "name": "SqueezeNet_Fire_Squeeze",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 55,
+      "width": 55,
+      "out_channels": 16,
+      "kernel_size": 1,
+      "stride": 1,
+      "padding": 0,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "MobileNetV2_Depthwise_Groups32",
+      "batch_size": 32,
+      "in_channels": 32,
+      "height": 112,
+      "width": 112,
+      "out_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "groups": 32,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "MobileNetV2_Depthwise_Groups144",
+      "batch_size": 32,
+      "in_channels": 144,
+      "height": 28,
+      "width": 28,
+      "out_channels": 144,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "groups": 144,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "ShuffleNetV2_GroupConv_Groups116",
+      "batch_size": 32,
+      "in_channels": 116,
+      "height": 28,
+      "width": 28,
+      "out_channels": 116,
+      "kernel_size": 3,
+      "stride": 2,
+      "padding": 1,
+      "groups": 116,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "ResNet_Bottleneck_Expansion",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 56,
+      "width": 56,
+      "out_channels": 256,
+      "kernel_size": 1,
+      "stride": 1,
+      "padding": 0,
+      "groups": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "pooling": [
+    {
+      "name": "MaxPool_64_112",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 112,
+      "width": 112,
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "MaxPool_256_28",
+      "batch_size": 32,
+      "in_channels": 256,
+      "height": 28,
+      "width": 28,
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_MaxPool",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 55,
+      "width": 55,
+      "kernel_size": 3,
+      "stride": 2,
+      "padding": 0,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "VGG_MaxPool",
+      "batch_size": 32,
+      "in_channels": 128,
+      "height": 112,
+      "width": 112,
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "ResNet_MaxPool_Pad1",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 112,
+      "width": 112,
+      "kernel_size": 3,
+      "stride": 2,
+      "padding": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "GoogleNet_MaxPool_Ceil",
+      "batch_size": 32,
+      "in_channels": 192,
+      "height": 56,
+      "width": 56,
+      "kernel_size": 3,
+      "stride": 2,
+      "padding": 0,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "adaptiveavgpool": [
+    {
+      "name": "AAP_ResNet_Head",
+      "batch_size": 32,
+      "in_channels": 2048,
+      "height": 7,
+      "width": 7,
+      "output_size": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AAP_MobileNetV2_Head",
+      "batch_size": 32,
+      "in_channels": 1280,
+      "height": 7,
+      "width": 7,
+      "output_size": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "AlexNet_VGG_AdaAvg",
+      "batch_size": 32,
+      "in_channels": 256,
+      "height": 13,
+      "width": 13,
+      "output_size": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "ResNet_MobileNet_AdaAvg",
+      "batch_size": 32,
+      "in_channels": 2048,
+      "height": 7,
+      "width": 7,
+      "output_size": 1,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "batchnorm2d": [
+    {
+      "name": "BN_64_56x56",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 56,
+      "width": 56,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "BN_512_14x14",
+      "batch_size": 32,
+      "in_channels": 512,
+      "height": 14,
+      "width": 14,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "BN_ResNet_MobileNet_Small",
+      "batch_size": 32,
+      "in_channels": 64,
+      "height": 112,
+      "width": 112,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "BN_ResNet50_Large",
+      "batch_size": 32,
+      "in_channels": 2048,
+      "height": 7,
+      "width": 7,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "layernorm": [
+    {
+      "name": "LN_16x128x768",
+      "batch_size": 16,
+      "seq_len": 128,
+      "hidden_dim": 768,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "LN_8x384x768",
+      "batch_size": 8,
+      "seq_len": 384,
+      "hidden_dim": 768,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "LN_32x128x768",
+      "batch_size": 32,
+      "seq_len": 128,
+      "hidden_dim": 768,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ],
+  "softmax": [
+    {
+      "name": "SMX_ClsHead_32000",
+      "batch_size": 1024,
+      "heads": 1,
+      "m": 1,
+      "n": 32000,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "SMX_BERT_Attn_384",
+      "batch_size": 16,
+      "heads": 12,
+      "m": 384,
+      "n": 384,
+      "warm_up": 2,
+      "num_runs": 3
+    },
+    {
+      "name": "SMX_BERT_Attn_128",
+      "batch_size": 32,
+      "heads": 12,
+      "m": 128,
+      "n": 128,
+      "warm_up": 2,
+      "num_runs": 3
+    }
+  ]
+}

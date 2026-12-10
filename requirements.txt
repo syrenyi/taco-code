@@ -1,0 +1,18 @@
+# 实验环境：conda env (python 3.10, aarch64 / Jetson Orin NX)
+# 版本按实测环境标注；未标注的用安装时最新版即可
+torch==2.8.0
+torchvision==0.23.0
+torch_tensorrt        # TensorRT 后端需要
+numpy
+pandas
+scipy
+matplotlib
+tqdm
+dtaidistance          # 依赖 DTW (dtw_ndim)
+
+# tvm 需从源码构建（实验基于 v0.23.dev0 主线, LLVM 19.x, cuda/cortex-a78ae target）：
+#   git clone https://github.com/apache/tvm --recursive && cd tvm && mkdir build
+#   cp cmake/config.cmake build && # 按需开启 USE_CUDA / USE_LLVM 等
+#   cmake .. && make -j && pip install -e python
+# MetaSchedule 调度搜索运行时还需 xgboost
+xgboost

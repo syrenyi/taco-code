@@ -1,0 +1,35 @@
+#include <cuda.h>
+
+#if (((__CUDACC_VER_MAJOR__ == 11) && (__CUDACC_VER_MINOR__ >= 4)) || \
+     (__CUDACC_VER_MAJOR__ > 11))
+#define TVM_ENABLE_L2_PREFETCH 1
+#else
+#define TVM_ENABLE_L2_PREFETCH 0
+#endif
+#include <cstdint>
+using uint = unsigned int;
+using uchar = unsigned char;
+using ushort = unsigned short;
+extern "C" __global__ void __launch_bounds__(32) main_kernel(float* __restrict__ Padded, float* __restrict__ X);
+extern "C" __global__ void __launch_bounds__(32) main_kernel_1(float* __restrict__ Padded, float* __restrict__ W, float* __restrict__ Y);
+extern "C" __global__ void __launch_bounds__(32) main_kernel(float* __restrict__ Padded, float* __restrict__ X) {
+  if ((((1 <= ((int)blockIdx.y)) && (((int)blockIdx.y) < 33)) && (1 <= ((int)blockIdx.x))) && (((int)blockIdx.x) < 33)) {
+    Padded[(((((int)blockIdx.y) * 1088) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x))] = X[((((((int)blockIdx.y) * 1024) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x)) - 1056)];
+  } else {
+    Padded[(((((int)blockIdx.y) * 1088) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x))] = 0x0p+0f/*0.000000e+00*/;
+  }
+}
+
+extern "C" __global__ void __launch_bounds__(32) main_kernel_1(float* __restrict__ Padded, float* __restrict__ W, float* __restrict__ Y) {
+  for (int rh = 0; rh < 3; ++rh) {
+    for (int rw = 0; rw < 3; ++rw) {
+      for (int rc = 0; rc < 32; ++rc) {
+        if (((rh == 0) && (rw == 0)) && (rc == 0)) {
+          Y[(((((int)blockIdx.y) * 1024) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x))] = 0x0p+0f/*0.000000e+00*/;
+        }
+        Y[(((((int)blockIdx.y) * 1024) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x))] = (Y[(((((int)blockIdx.y) * 1024) + (((int)blockIdx.x) * 32)) + ((int)threadIdx.x))] + (Padded[(((((((int)blockIdx.y) * 1088) + (rh * 1088)) + (((int)blockIdx.x) * 32)) + (rw * 32)) + rc)] * W[((((rh * 3072) + (rw * 1024)) + (rc * 32)) + ((int)threadIdx.x))]));
+      }
+    }
+  }
+}
+

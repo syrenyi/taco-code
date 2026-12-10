@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 实验数据与采集产物
+data/
+output/
+output_*/
+results/
+reports/
+net-reports/
+analysis_output/
+compiled/
+*.nsys-rep
+*.qdstrm
+*.sqlite
+
+# TVM 编译产物
+*.so
+
+# CMake / C++ 构建
+build/
+
+# IDE / 工具
+.vscode/
+.zcode/
